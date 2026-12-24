@@ -1,0 +1,106 @@
+/* Colours are sampled from the RYFT poster: its violet-to-marigold sky and night-blue path. */
+:root {
+  color-scheme: dark;
+  --violet: #3b1a75;
+  --plum: #1b0b3d;
+  --marigold: #f9a01b;
+  --night: #0c1030;
+  --ink: #210e4a;
+  --paper: #fff4e2;
+  --gutter: max(5vw, 20px);
+  --display: Rakkas, "Rockwell Extra Bold", Rockwell, Georgia, serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+* { margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--night); color: var(--paper); font: 400 1.125rem/1.6 "Atkinson Hyperlegible Next", system-ui, sans-serif; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+h1, h2 { font: 400 clamp(2.5rem, 5.4vw, 4.5rem)/1 var(--display); text-wrap: balance; }
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; border-radius: 4px; }
+.reviews :focus-visible { outline-color: var(--ink); }
+
+.skip { position: absolute; left: var(--gutter); top: -6rem; z-index: 5; background: var(--paper); color: var(--ink); padding: .6rem 1rem; }
+.skip:focus { top: 1rem; }
+
+/* Hero: one flat picture per layout. On phones and tablets it sits below the
+   text. On wide screens the text lies over its sky and scales with it. */
+.hero { position: relative; display: flex; flex-direction: column; background: var(--violet); }
+.hero picture { order: 1; }
+.hero picture img { width: 100%; }
+
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .25rem 2rem; padding: 1.25rem var(--gutter); }
+.wordmark { display: inline-flex; align-items: center; gap: .6rem; font: 400 1.75rem/1 var(--display); text-decoration: none; }
+.bar nav, .foot nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
+nav a { padding-block: .6rem; font-weight: 600; text-decoration-color: transparent; }
+nav a:hover { text-decoration-color: currentColor; }
+
+.pitch { padding: 1rem var(--gutter) 0; }
+.pitch p { margin-top: 1rem; max-width: 36rem; }
+
+@media (min-width: 1000px) {
+  .hero { display: block; }
+  .hero .bar { position: absolute; inset: 0 0 auto; }
+  .pitch { position: absolute; left: 44%; top: 15.5%; width: 53%; padding: 0; }
+  .pitch h1 { font-size: 4.5vw; text-wrap: wrap; }
+  .pitch p { margin-top: 1.4vw; max-width: 42vw; font-size: max(1.0625rem, 1.4vw); line-height: 1.5; }
+}
+
+/* RYFT */
+.ryft { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: var(--plum); }
+/* Lighten drops the art's black corners into the section colour */
+.clock { width: 100%; mix-blend-mode: lighten; }
+.ryft .copy { padding: 3rem var(--gutter) 3rem clamp(1.5rem, 5vw, 5rem); max-width: 44rem; }
+.ryft h2 img { width: min(100%, 24rem); margin-left: -1.1rem; }
+.ryft h2 span { display: block; margin-top: 1rem; font-size: clamp(2rem, 3.4vw, 2.9rem); color: #cda2ff; }
+.copy p { margin-top: 1.1rem; max-width: 34rem; }
+.stores { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.stores img { height: 52px; width: auto; }
+.more { display: inline-block; margin-top: 1rem; padding-block: .5rem; font-weight: 600; }
+
+/* Reviews */
+.reviews { background: var(--marigold); color: var(--ink); padding: clamp(3.5rem, 7vw, 6.5rem) var(--gutter); }
+.reviews > * { max-width: 100rem; margin-inline: auto; }
+.reviews h2 { font: 700 1.25rem/1.3 "Atkinson Hyperlegible Next", system-ui, sans-serif; }
+.lead { display: grid; grid-template-columns: 1fr auto; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; margin-top: 1rem; }
+.lead blockquote { font: 400 clamp(2.5rem, 6vw, 5rem)/1 var(--display); text-wrap: balance; }
+figcaption { margin-top: .6rem; font-weight: 600; }
+dl { display: grid; gap: 1rem; }
+dt { font-weight: 700; }
+dd b { font: 400 4rem/.9 var(--display); }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.75rem clamp(1.5rem, 4vw, 4rem); padding-top: clamp(3rem, 5vw, 4.5rem); }
+.quotes blockquote { font-size: 1.375rem; line-height: 1.35; text-wrap: pretty; }
+.note { padding-top: 2.5rem; font-size: 1rem; }
+
+/* Voice Adventures: mirrors the RYFT section */
+.va { display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: var(--night); }
+.va .copy { padding: clamp(3rem, 5vw, 5rem) clamp(1rem, 3vw, 3rem) clamp(3rem, 5vw, 5rem) var(--gutter); }
+.lantern { width: 100%; height: 100%; object-fit: cover; mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.va .soon { font-weight: 700; color: #ffd27a; }
+.button { display: inline-block; margin-top: 1.25rem; padding: .85rem 1.5rem; border-radius: 6px; background: var(--marigold); color: var(--ink); font-weight: 700; text-decoration: none; }
+.button:hover { background: #ffb848; }
+.va ul { list-style: none; padding: 0; margin-top: 2.5rem; max-width: 38rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(.6rem, 1.5vw, 1.25rem); }
+.va li img { border-radius: 8px; }
+
+footer { background: var(--violet); padding: 2.5rem var(--gutter); }
+.foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem 2rem; }
+.legal { margin-top: 1.5rem; max-width: 62rem; font-size: .9375rem; }
+
+@media (max-width: 820px) {
+  .ryft, .lead, .va { grid-template-columns: minmax(0, 1fr); }
+  .ryft .copy { padding: 1.5rem var(--gutter) 4rem; }
+  .clock { max-width: 34rem; margin-inline: auto; }
+  dl { grid-template-columns: auto auto; justify-content: start; gap: 2.5rem; }
+  .quotes { grid-template-columns: repeat(2, 1fr); }
+  .va .copy { padding: 0 var(--gutter) 4rem; }
+  .lantern { order: -1; aspect-ratio: 1.15; height: auto; mask-image: linear-gradient(#000 65%, transparent); }
+}
+@media (max-width: 560px) {
+  .quotes { grid-template-columns: minmax(0, 1fr); gap: 1.9rem; }
+  dd b { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
